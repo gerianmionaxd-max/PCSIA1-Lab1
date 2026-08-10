@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Staff Attendance Monitoring</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <section id="loginScreen" class="login-screen">
+    <form id="loginForm" class="login-card">
+      <img src="image/461929387_2045606972540969_8604364621456449189_n.jpg" alt="Z-James Security Agency logo" class="login-logo" />
+      <h1>Z-James Security Agency</h1>
+      <p>Sign in to access the staff management dashboard.</p>
+      <label>Email Address<input type="email" placeholder="admin@zjamessecurity.com" /></label>
+      <label>Password<input type="password" placeholder="Enter your password" /></label>
+      <button type="submit" class="login-btn">Log In</button>
+      <span class="login-note">Demo access: enter any email and password.</span>
+    </form>
+  </section>
+
+  <div id="dashboardApp" class="app-layout" hidden>
+    <aside class="sidebar">
+      <div class="profile-box">
+        <img src="image/461929387_2045606972540969_8604364621456449189_n.jpg" alt="Z-James Security Agency logo" class="admin-logo" />
+        <div>
+          <div class="profile-name">Welcome,</div>
+          <div class="profile-role">Admin</div>
+        </div>
+      </div>
+
+      <nav class="side-menu">
+        <a class="menu-item active" href="#">
+          <span class="menu-icon"><img src="image/check.png" alt="Attendance icon" /></span>
+          <span>Attendance</span>
+        </a>
+        <a class="menu-item" href="#">
+          <span class="menu-icon"><img src="image/wallet.png" alt="Payroll icon" /></span>
+          <span>Payroll</span>
+        </a>
+        <a class="menu-item" href="#">
+          <span class="menu-icon"><img src="image/time.png" alt="Posting history icon" /></span>
+          <span>Posting History</span>
+        </a>
+        <a class="menu-item" href="#">
+          <span class="menu-icon"><img src="image/check.png" alt="Help icon" /></span>
+          <span>Help</span>
+        </a>
+      </nav>
+
+      <button type="button" class="signout-btn">Sign Out</button>
+    </aside>
+
+    <main class="dashboard-main">
+      <header class="top-row">
+        <div>
+          <h1 id="sectionTitle">Z-James Security Agency</h1>
+        </div>
+        <div class="top-actions">
+          <div class="manage-data-wrap">
+            <button type="button" class="manage-data-btn">Manage Data</button>
+            <div class="manage-data-menu">
+              <button type="button" class="manage-option">Import</button>
+              <button type="button" class="manage-option">Export Excel</button>
+              <button type="button" class="manage-option">Export CSV</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="section-panel" data-panel="payroll">
+        <div class="overview-grid">
+          <button type="button" class="mini-card approved-card" id="totalPayrollButton">
+            <span>Total Payroll</span>
+            <strong>₱ 128,640</strong>
+            <small class="trend-indicator positive">↑ 8.4% from last month</small>
+          </button>
+          <button type="button" class="mini-card approved-card" id="pendingSalaryButton">
+            <span>Pending Salary <b class="status-badge pending">Pending</b></span>
+            <strong>₱ 31,980</strong>
+            <small>View pending guard salaries</small>
+          </button>
+          <button type="button" class="mini-card approved-card" id="approvedGuardsButton">
+            <span>Approved</span>
+            <strong><b class="status-badge approved">Approved</b> 92 Guards</strong>
+            <small>View approved guard salaries</small>
+          </button>
+        </div>
+
+        <section class="payroll-workspace">
+          <div class="payroll-controls">
+            <select id="payrollLocationFilter" aria-label="Filter by posting location"><option value="all">All locations</option><option value="North Gate">North Gate</option><option value="South Entry">South Entry</option><option value="Central Office">Central Office</option></select>
+            <select id="payrollSupervisorFilter" aria-label="Filter by supervisor"><option value="all">All supervisors</option><option value="Santos">Maria Santos</option><option value="Reyes">Carlo Reyes</option></select>
+            <input id="payrollGuardSearch" type="search" placeholder="Search guard name" aria-label="Search guard name" />
+            <button type="button" class="approve-all-btn" id="approveAllPending">Approve All Pending</button>
+            <button type="button" class="review-btn" id="flagForReview">Flag for Review</button>
+          </div>
+          <p id="payrollActionNote" class="payroll-action-note" aria-live="polite"></p>
+
+          <div class="payroll-insights">
+            <article class="trend-card"><h2>Payroll Trend</h2><div class="trend-chart" aria-label="Payroll trend from January to June"><span style="--height:46%" data-label="Jan"></span><span style="--height:58%" data-label="Feb"></span><span style="--height:52%" data-label="Mar"></span><span style="--height:68%" data-label="Apr"></span><span style="--height:75%" data-label="May"></span><span class="current" style="--height:84%" data-label="Jun"></span></div></article>
+            <aside class="notifications-card"><h2>Notifications</h2><p><b>3</b> pending approvals require review.</p><p><b>1</b> Central Office entry has overtime above threshold.</p><p><b>8.4%</b> payroll increase from last month.</p></aside>
+          </div>
+        </section>
+
+        <section class="payroll-section">
+          <div class="payroll-section-header"><div><h2>Guard Payroll Entries</h2><p>Click a guard to review salary details.</p></div></div>
+          <div class="table-wrap"><table><thead><tr><th>Guard</th><th>Posting</th><th>Supervisor</th><th>Status</th><th>Net Pay</th></tr></thead><tbody id="payrollEntries"><tr data-payroll-entry data-location="North Gate" data-supervisor="Santos"><td><button class="guard-drilldown" data-guard="LeBron James">LeBron James</button></td><td>North Gate</td><td>Maria Santos</td><td><b class="status-badge approved">Approved</b></td><td>₱ 14,040</td></tr><tr data-payroll-entry data-location="South Entry" data-supervisor="Reyes"><td><button class="guard-drilldown" data-guard="Junmar Fajardo">Junmar Fajardo</button></td><td>South Entry</td><td>Carlo Reyes</td><td><b class="status-badge pending">Pending</b></td><td>₱ 13,920</td></tr><tr data-payroll-entry data-location="Central Office" data-supervisor="Santos"><td><button class="guard-drilldown" data-guard="Scottie Pippen">Scottie Pippen</button></td><td>Central Office</td><td>Maria Santos</td><td><b class="status-badge approved">Approved</b></td><td>₱ 12,600</td></tr></tbody></table></div>
+        </section>
+
+        <section class="payroll-section">
+          <div class="payroll-section-header">
+            <div>
+              <h2>Payroll Breakdown</h2>
+              <p>Payroll cost by current posting location.</p>
+            </div>
+            <div class="payroll-actions">
+              <button type="button" class="payroll-export-btn" id="exportPayrollExcel">Export to Excel</button>
+              <button type="button" class="payroll-pdf-btn" id="downloadPayrollPdf">Download PDF</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Posting Location</th>
+                  <th>Guards</th>
+                  <th>Approved Payroll</th>
+                  <th>Pending Payroll</th>
+                  <th>Total Cost</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>North Gate</td><td>34</td><td>₱ 42,120</td><td>₱ 10,450</td><td><strong>₱ 52,570</strong></td></tr>
+                <tr><td>South Entry</td><td>28</td><td>₱ 31,860</td><td>₱ 8,730</td><td><strong>₱ 40,590</strong></td></tr>
+                <tr><td>Central Office</td><td>30</td><td>₱ 22,680</td><td>₱ 12,800</td><td><strong>₱ 35,480</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="payroll-section audit-section"><h2>Recent Audit Trail</h2><div class="table-wrap"><table><thead><tr><th>Entry</th><th>Action</th><th>Approved By</th><th>Date & Time</th></tr></thead><tbody><tr><td>QR-001</td><td>Payroll approved</td><td>Maria Santos</td><td>06/03/2024 10:24</td></tr><tr><td>QR-003</td><td>Payroll approved</td><td>Maria Santos</td><td>06/03/2024 10:18</td></tr><tr><td>QR-002</td><td>Flagged for review</td><td>Carlo Reyes</td><td>06/03/2024 09:52</td></tr></tbody></table></div></section>
+      </section>
+
+      <section class="section-panel active" data-panel="attendance">
+        <section class="filter-bar">
+          <label>
+            <span>Posting Location</span>
+            <select id="locationFilter">
+              <option>All Locations</option>
+              <option>North Gate</option>
+              <option>South Entry</option>
+              <option>Central Office</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Shift</span>
+            <select id="shiftFilter">
+              <option>All shifts</option>
+              <option>Night Shift</option>
+              <option>Day Shift</option>
+              <option>Evening Shift</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Date</span>
+            <input id="dateFilter" type="text" value="02/02/2021" />
+          </label>
+
+          <button type="button" class="refresh-btn">Refresh</button>
+        </section>
+
+        <section class="table-card">
+          <div class="table-toolbar">
+            <input type="search" placeholder="Search ID" class="search-box" />
+          </div>
+
+          <div id="guardPopover" class="guard-popover" aria-hidden="true">
+            <button type="button" class="popover-close" aria-label="Close profile">×</button>
+            <div class="popover-top">
+              <div class="guard-photo large" id="popoverPhoto"></div>
+              <div>
+                <h4 id="popoverName">Ramon Dela Cruz</h4>
+                <span id="popoverId" class="id-badge">QR-001</span>
+              </div>
+            </div>
+
+            <div class="popover-grid">
+              <div>
+                <span class="detail-label">Registered ID</span>
+                <strong id="popoverUniqueId">STF-2026-001</strong>
+              </div>
+              <div>
+                <span class="detail-label">QR / Barcode</span>
+                <strong id="popoverBarcode">AM-01</strong>
+              </div>
+              <div>
+                <span class="detail-label">Posting</span>
+                <strong id="popoverPosting">North Gate</strong>
+              </div>
+              <div>
+                <span class="detail-label">Shift Status</span>
+                <strong id="popoverShift">Night Shift</strong>
+              </div>
+              <div>
+                <span class="detail-label">Employment Status</span>
+                <strong id="popoverStatus">Active</strong>
+              </div>
+              <div>
+                <span class="detail-label">Assigned Unit</span>
+                <strong id="popoverUnit">Security Patrol A</strong>
+              </div>
+              <div>
+                <span class="detail-label">Contact Details</span>
+                <strong id="popoverContact">0917-555-0123</strong>
+              </div>
+              <div>
+                <span class="detail-label">Email</span>
+                <strong id="popoverEmail">ramon@email.com</strong>
+              </div>
+              <div>
+                <span class="detail-label">Registered Since</span>
+                <strong id="popoverRegistered">Jan 2024</strong>
+              </div>
+              <div>
+                <span class="detail-label">Posting History</span>
+                <strong id="popoverHistory">North Gate → South Entry</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>ID</th>
+                  <th>Posting</th>
+                  <th>Shift</th>
+                  <th>Time In</th>
+                  <th>Time Out</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="guard-row" data-guard data-date="02/02/2021" data-location="North Gate" data-shift="Night Shift" data-name="LeBron James" data-id="QR-001" data-unique-id="STF-2026-001" data-barcode="AM-01" data-contact="0917-555-0123" data-email="lebron@zjamessecurity.com" data-history="North Gate → South Entry" data-status="Active" data-unit="Security Patrol A" data-registered="Jan 2024" data-photo="LB" data-photo-file="image/LJ.webp">
+                  <td>LeBron James</td>
+                  <td><span class="id-badge">QR-001</span></td>
+                  <td>North Gate</td>
+                  <td><span class="shift-badge night">Night</span></td>
+                  <td>00:00</td>
+                  <td>00:00</td>
+                </tr>
+                <tr class="guard-row" data-guard data-date="02/02/2021" data-location="South Entry" data-shift="Evening Shift" data-name="Junmar Fajardo" data-id="QR-002" data-unique-id="STF-2026-002" data-barcode="AM-02" data-contact="0922-555-7812" data-email="junmar@zjamessecurity.com" data-history="South Entry → Central Office" data-status="Off-Duty" data-unit="Security Patrol B" data-registered="Feb 2024" data-photo="JF" data-photo-file="image/JF.png">
+                  <td>Junmar Fajardo</td>
+                  <td><span class="id-badge">QR-002</span></td>
+                  <td>South Entry</td>
+                  <td><span class="shift-badge evening">Evening</span></td>
+                  <td>02:00</td>
+                  <td>22:00</td>
+                </tr>
+                <tr class="guard-row" data-guard data-date="02/02/2021" data-location="Central Office" data-shift="Day Shift" data-name="Scottie Pippen" data-id="QR-003" data-unique-id="STF-2026-003" data-barcode="AM-03" data-contact="0933-555-1900" data-email="scottie@zjamessecurity.com" data-history="Central Office → North Gate" data-status="Active" data-unit="Security Patrol C" data-registered="Mar 2024" data-photo="SP" data-photo-file="image/SP.jpg">
+                  <td>Scottie Pippen</td>
+                  <td><span class="id-badge">QR-003</span></td>
+                  <td>Central Office</td>
+                  <td><span class="shift-badge day">Day</span></td>
+                  <td>09:00</td>
+                  <td>17:00</td>
+                </tr>
+                <tr class="guard-row" data-guard data-date="02/02/2021" data-location="Central Office" data-shift="Day Shift" data-name="Russell Westbrook" data-id="QR-004" data-unique-id="STF-2026-004" data-barcode="AM-04" data-contact="0944-555-2301" data-email="russell@zjamessecurity.com" data-history="Central Office → South Entry" data-status="Active" data-unit="Security Patrol D" data-registered="Apr 2024" data-photo="RW" data-photo-file="image/RW.png">
+                  <td>Russell Westbrook</td>
+                  <td><span class="id-badge">QR-004</span></td>
+                  <td>Central Office</td>
+                  <td><span class="shift-badge day">Day</span></td>
+                  <td>09:00</td>
+                  <td>17:00</td>
+                </tr>
+                <tr class="guard-row" data-guard data-date="02/02/2021" data-location="North Gate" data-shift="Night Shift" data-name="Kai Sotto" data-id="QR-005" data-unique-id="STF-2026-005" data-barcode="AM-05" data-contact="0955-555-4439" data-email="kai@zjamessecurity.com" data-history="North Gate → Central Office" data-status="Off-Duty" data-unit="Security Patrol E" data-registered="May 2024" data-photo="KS" data-photo-file="image/KS.jpg">
+                  <td>Kai Sotto</td>
+                  <td><span class="id-badge">QR-005</span></td>
+                  <td>North Gate</td>
+                  <td><span class="shift-badge night">Night</span></td>
+                  <td>00:00</td>
+                  <td>00:00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-footer">
+            <span class="entries-count" aria-live="polite">Showing 1–5 of 5 registered entries</span>
+          </div>
+        </section>
+      </section>
+
+      <section class="section-panel" data-panel="posting-history">
+        <section class="table-card">
+          <div class="table-toolbar">
+            <div>
+              <h2 class="table-title">Posting History</h2>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>ID</th>
+                  <th>Current Post</th>
+                  <th>Posting History</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>LeBron James</td>
+                  <td><span class="id-badge">QR-001</span></td>
+                  <td><strong>North Gate</strong></td>
+                  <td><button type="button" class="history-menu-btn" data-history-name="LeBron James" data-posting-history="South Entry|01/15/2024|08:00;North Gate|02/02/2024|08:00" aria-label="View LeBron James posting history">•••</button></td>
+                </tr>
+                <tr>
+                  <td>Junmar Fajardo</td>
+                  <td><span class="id-badge">QR-002</span></td>
+                  <td><strong>South Entry</strong></td>
+                  <td><button type="button" class="history-menu-btn" data-history-name="Junmar Fajardo" data-posting-history="Central Office|02/12/2024|08:30;South Entry|03/01/2024|08:30" aria-label="View Junmar Fajardo posting history">•••</button></td>
+                </tr>
+                <tr>
+                  <td>Scottie Pippen</td>
+                  <td><span class="id-badge">QR-003</span></td>
+                  <td><strong>Central Office</strong></td>
+                  <td><button type="button" class="history-menu-btn" data-history-name="Scottie Pippen" data-posting-history="North Gate|03/08/2024|09:00;Central Office|04/04/2024|09:00" aria-label="View Scottie Pippen posting history">•••</button></td>
+                </tr>
+                <tr>
+                  <td>Russell Westbrook</td>
+                  <td><span class="id-badge">QR-004</span></td>
+                  <td><strong>Central Office</strong></td>
+                  <td><button type="button" class="history-menu-btn" data-history-name="Russell Westbrook" data-posting-history="South Entry|04/10/2024|09:00;Central Office|05/06/2024|09:00" aria-label="View Russell Westbrook posting history">•••</button></td>
+                </tr>
+                <tr>
+                  <td>Kai Sotto</td>
+                  <td><span class="id-badge">QR-005</span></td>
+                  <td><strong>North Gate</strong></td>
+                  <td><button type="button" class="history-menu-btn" data-history-name="Kai Sotto" data-posting-history="Central Office|05/15/2024|22:00;North Gate|06/03/2024|22:00" aria-label="View Kai Sotto posting history">•••</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <div id="historyPopover" class="guard-popover history-popover" aria-hidden="true">
+        <button type="button" class="popover-close history-popover-close" aria-label="Close posting history">×</button>
+        <div class="popover-top">
+          <div>
+            <h4 id="historyPopoverName">Posting History</h4>
+            <span class="detail-label">Posting record</span>
+          </div>
+        </div>
+        <div class="table-wrap history-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Recent Post</th>
+                <th>Date</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody id="historyTimeline"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="approvedPopover" class="guard-popover approved-popover" aria-hidden="true">
+        <button type="button" class="popover-close approved-popover-close" aria-label="Close approved guard salaries">×</button>
+        <div class="popover-top">
+          <div>
+            <h4>Approved Guards</h4>
+            <span class="detail-label">Approved salary details</span>
+          </div>
+        </div>
+        <div class="table-wrap approved-table-wrap">
+          <table>
+            <thead>
+              <tr><th>Name</th><th>ID</th><th>Posting</th><th>Approved Salary</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>LeBron James</td><td>QR-001</td><td>North Gate</td><td>₱ 14,040</td></tr>
+              <tr><td>Junmar Fajardo</td><td>QR-002</td><td>South Entry</td><td>₱ 13,920</td></tr>
+              <tr><td>Scottie Pippen</td><td>QR-003</td><td>Central Office</td><td>₱ 12,600</td></tr>
+              <tr><td>Russell Westbrook</td><td>QR-004</td><td>Central Office</td><td>₱ 12,960</td></tr>
+              <tr><td>Kai Sotto</td><td>QR-005</td><td>North Gate</td><td>₱ 13,440</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="payrollPopover" class="guard-popover approved-popover" aria-hidden="true">
+        <button type="button" class="popover-close payroll-popover-close" aria-label="Close payroll details">×</button>
+        <div class="popover-top"><div><h4 id="payrollPopoverTitle">Payroll Details</h4><span id="payrollPopoverSubtitle" class="detail-label"></span></div></div>
+        <div id="payrollPopoverContent" class="payroll-popover-content"></div>
+      </div>
+
+      <section class="section-panel" data-panel="self-view">
+        <div class="self-view-card">
+          <h3>My Attendance</h3>
+          <p><strong>Employee:</strong> EMP Contract</p>
+          <p><strong>Department:</strong> Security</p>
+          <p><strong>Shift:</strong> Night Shift</p>
+          <p><strong>Status:</strong> Weekly Off</p>
+        </div>
+      </section>
+
+      <section class="section-panel" data-panel="help">
+        <div class="self-view-card">
+          <h3>About</h3>
+          <p><strong>Z-James Security Agency</strong></p>
+          <p>Developed by: Gerian Miona • Angelo Narsico • Isaac Ojagan</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
